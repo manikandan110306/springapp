@@ -29,17 +29,18 @@ public class QuizAttemptController {
         List<QuizAttemptDTO> attempts = quizAttemptService.getQuizAttempts(quizId);
         return ResponseEntity.ok(attempts);
     }
+
     @GetMapping
     public ResponseEntity<List<QuizAttemptDTO>> getAllQuizAttempts() {
         List<QuizAttemptDTO> attempts = quizAttemptService.getAllQuizAttempts();
         return ResponseEntity.ok(attempts);
     }
-    // GET /api/quiz-attempts/{id}
-@GetMapping("/{id}")
-public ResponseEntity<QuizAttemptDTO> getQuizAttemptById(@PathVariable Long id) {
-    QuizAttemptDTO attempt = quizAttemptService.getQuizAttemptById(id);
-    return ResponseEntity.ok(attempt);
-}
+
+    @GetMapping("/{id}")
+    public ResponseEntity<QuizAttemptDTO> getQuizAttemptById(@PathVariable Long id) {
+        QuizAttemptDTO attempt = quizAttemptService.getQuizAttemptById(id);
+        return ResponseEntity.ok(attempt);
+    }
 
     @GetMapping("/by-quiz-name/{quizName}")
     public ResponseEntity<List<QuizAttemptDTO>> getAttemptsByQuizName(@PathVariable String quizName) {

@@ -11,10 +11,9 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 public class OptionDTO {
     private Long id;
-    private String optionText;  // Changed from 'text' to match setter requirements
-    private boolean isCorrect;  // Changed to match test requirements
+    private String optionText;
+    private boolean isCorrect;
 
-    // Explicit getters and setters for fields that need special naming
     public String getOptionText() {
         return optionText;
     }
@@ -31,12 +30,10 @@ public class OptionDTO {
         this.isCorrect = isCorrect;
     }
 
-    // Standard boolean getter (optional)
     public boolean isCorrect() {
         return isCorrect;
     }
 
-    // Standard setter (optional)
     public void setCorrect(boolean correct) {
         isCorrect = correct;
     }

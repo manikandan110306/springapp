@@ -1,19 +1,5 @@
 package com.examly.springapp.dto;
 
-// import lombok.*;
-// import java.time.LocalDateTime;
-
-// @Getter @Setter
-// @NoArgsConstructor
-// @AllArgsConstructor
-// @Builder
-// public class QuizDTO {
-//     private Long id;
-//     private String title;
-//     private String description;
-//     private int timeLimit;
-//     private LocalDateTime createdAt;
-// }
 import java.time.LocalDateTime;
 import java.util.List;
 

@@ -14,5 +14,5 @@ public class QuizAttemptDTO {
     private int score;
     private int totalQuestions;
     private LocalDateTime completedAt;
-    private List<AnswerDTO> answers; // Make sure AnswerDTO has questionId, selectedOptionId, correct
+    private List<AnswerDTO> answers;
 }

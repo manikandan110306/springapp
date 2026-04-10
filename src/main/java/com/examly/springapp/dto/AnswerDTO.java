@@ -8,6 +8,6 @@ import lombok.*;
 @Builder
 public class AnswerDTO {
     private Long questionId;
-    private Long selectedOptionId; // ID of selected option
+    private Long selectedOptionId;
     private boolean correct;
 }
