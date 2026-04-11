@@ -83,5 +83,31 @@ public class AuthController {
         userRepository.save(user);
         return ResponseEntity.ok(user);
     }
+
+    /** Admin deletes a user permanently. */
+    @DeleteMapping("/users/{id}")
+    public ResponseEntity<?> deleteUser(@PathVariable Long id) {
+        if (!userRepository.existsById(id)) {
+            return ResponseEntity.status(404).body("User not found");
+        }
+        userRepository.deleteById(id);
+        return ResponseEntity.ok("User deleted successfully");
+    }
+
+    /** Update profile — any authenticated user can update their own name/password. */
+    @PutMapping("/users/{id}/profile")
+    public ResponseEntity<?> updateProfile(@PathVariable Long id, @RequestBody Map<String, String> body) {
+        Optional<User> opt = userRepository.findById(id);
+        if (opt.isEmpty()) return ResponseEntity.status(404).body("User not found");
+        User user = opt.get();
+        if (body.containsKey("name") && !body.get("name").isBlank()) {
+            user.setName(body.get("name"));
+        }
+        if (body.containsKey("password") && !body.get("password").isBlank()) {
+            user.setPassword(body.get("password"));
+        }
+        userRepository.save(user);
+        return ResponseEntity.ok(user);
+    }
 }
 
